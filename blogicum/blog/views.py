@@ -1,5 +1,7 @@
 
+from django.http import Http404
 from django.shortcuts import render
+
 
 posts = [
     {
@@ -55,6 +57,9 @@ def post_detail(request, id):
         (post for post in posts if post['id'] == id),
         None,
     )
+    if detail_post is None:
+        raise Http404('Публикация не найдена')
+
     context = {'post': detail_post}
     return render(request, 'blog/detail.html', context)
 
